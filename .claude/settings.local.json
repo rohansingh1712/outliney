@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npm run dev:*)",
+      "Bash(open:*)",
+      "Bash(npm run build:*)",
+      "Bash(python3 -m http.server:*)",
+      "Bash(npm install:*)",
+      "Bash(test:*)",
+      "Bash(git -C \"/Users/singhroh/Desktop/ai experiements/outliney\" status)",
+      "WebSearch",
+      "WebFetch(domain:vite.dev)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

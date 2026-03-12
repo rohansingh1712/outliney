@@ -1,0 +1,619 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #333;
+  background-color: white;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.title-input {
+  font-size: 28px;
+  font-weight: 600;
+  color: #222;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+.title-input:focus {
+  background-color: #fafafa;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 4px;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dark-mode-toggle {
+  padding: 10px 20px;
+  background-color: #f5f5f5;
+  color: #333;
+  border: none;
+  border-radius: 5px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+}
+
+.dark-mode-toggle:hover {
+  background-color: #e0e0e0;
+}
+
+.dark-mode-toggle:active {
+  background-color: #d0d0d0;
+}
+
+.export-button {
+  padding: 10px 20px;
+  background-color: #f5f5f5;
+  color: #333;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.export-button:hover {
+  background-color: #e0e0e0;
+}
+
+.export-button:active {
+  background-color: #d0d0d0;
+}
+
+.clear-button {
+  padding: 10px 20px;
+  background-color: #666;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.clear-button:hover {
+  background-color: #555;
+}
+
+.clear-button:active {
+  background-color: #444;
+}
+
+.outline-container {
+  background-color: white;
+  padding: 0;
+  min-height: 500px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Outline Node Styles */
+.outline-node {
+  position: relative;
+}
+
+.node-content {
+  display: flex;
+  align-items: flex-start;
+  padding: 4px 12px;
+  margin: 1px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  min-height: 28px;
+  position: relative;
+  border: 2px solid transparent;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+
+/* Show hover effect only when using mouse (not keyboard) and not selected */
+.app:not(.keyboard-mode) .node-content:hover:not(.selected):not(.editing) {
+  background-color: #f8f8f8;
+}
+
+.node-content.selected {
+  background-color: #e3f2fd;
+  border-color: transparent;
+}
+
+.node-content.editing {
+  background-color: #fafafa;
+  border-color: transparent;
+}
+
+.node-content.moving {
+  background-color: #fff3cd;
+  border: 2px solid #ffc107;
+}
+
+.node-content.blank-line {
+  cursor: default;
+  min-height: 24px;
+  padding: 4px 12px;
+}
+
+.node-content.blank-line:hover {
+  background-color: transparent;
+}
+
+.bullet {
+  color: #999;
+  font-weight: bold;
+  margin-right: 8px;
+  font-size: 12px;
+  line-height: 1.3;
+  user-select: none;
+  width: 18px;
+  display: inline-block;
+  text-align: center;
+  vertical-align: middle;
+  padding-top: 2px;
+}
+
+.bullet-arrow {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.bullet-arrow:hover {
+  color: #666;
+}
+
+.node-text {
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: inherit;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: block;
+  vertical-align: top;
+}
+
+.node-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  min-height: 0;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  display: block;
+  vertical-align: top;
+}
+
+.blank-line-separator {
+  flex: 1;
+  height: 1px;
+  background-color: #ddd;
+  margin: 8px 0;
+}
+
+.node-content.selected .blank-line-separator {
+  background-color: #4a90e2;
+}
+
+.node-children {
+  /* Children inherit margin-left from parent */
+}
+
+/* Drop indicator for move mode */
+.drop-indicator {
+  height: 2px;
+  background-color: #4a90e2;
+  margin: 4px 0;
+  margin-left: 12px; /* Align with node content */
+  border-radius: 1px;
+  box-shadow: 0 0 4px rgba(74, 144, 226, 0.5);
+}
+
+/* Mode Indicator */
+.mode-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: white;
+  z-index: 1000;
+  min-width: 200px;
+}
+
+.mode-indicator.mode-edit {
+  border-left: 4px solid #4a90e2;
+}
+
+.mode-indicator.mode-writing {
+  border-left: 4px solid #4caf50;
+}
+
+.mode-indicator.mode-move {
+  border-left: 4px solid #ffc107;
+}
+
+.mode-name {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.mode-edit .mode-name {
+  color: #4a90e2;
+}
+
+.mode-writing .mode-name {
+  color: #4caf50;
+}
+
+.mode-move .mode-name {
+  color: #ffc107;
+}
+
+.mode-shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shortcut {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+  }
+
+  .outline-container {
+    padding: 15px;
+  }
+
+  .mode-indicator {
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+  }
+
+  .mode-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+}
+
+/* Accessibility */
+.node-content:focus-visible {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.modal-message {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.modal-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.modal-button-cancel {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.modal-button-cancel:hover {
+  background-color: #e0e0e0;
+}
+
+.modal-button-confirm {
+  background-color: #666;
+  color: white;
+}
+
+.modal-button-confirm:hover {
+  background-color: #555;
+}
+
+.modal-button-confirm:active {
+  background-color: #444;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+.app.dark-mode {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+.app.dark-mode .title-input {
+  color: #e0e0e0;
+}
+
+.app.dark-mode .title-input:focus {
+  background-color: #2a2a2a;
+}
+
+.app.dark-mode .dark-mode-toggle {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+}
+
+.app.dark-mode .dark-mode-toggle:hover {
+  background-color: #3a3a3a;
+}
+
+.app.dark-mode .dark-mode-toggle:active {
+  background-color: #444;
+}
+
+.app.dark-mode .export-button {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+}
+
+.app.dark-mode .export-button:hover {
+  background-color: #3a3a3a;
+}
+
+.app.dark-mode .export-button:active {
+  background-color: #444;
+}
+
+.app.dark-mode .outline-container {
+  background-color: #1e1e1e;
+}
+
+.app.dark-mode .empty-state {
+  color: #666;
+}
+
+.app.dark-mode:not(.keyboard-mode) .node-content:hover:not(.selected):not(.editing) {
+  background-color: #2a2a2a;
+}
+
+.app.dark-mode .node-content.selected {
+  background-color: #1a3a52;
+}
+
+.app.dark-mode .node-content.editing {
+  background-color: #2a2a2a;
+}
+
+.app.dark-mode .node-content.moving {
+  background-color: #3d3520;
+  border-color: #ffc107;
+}
+
+.app.dark-mode .bullet {
+  color: #666;
+}
+
+.app.dark-mode .bullet-arrow:hover {
+  color: #999;
+}
+
+.app.dark-mode .node-input {
+  color: #e0e0e0;
+}
+
+.app.dark-mode .blank-line-separator {
+  background-color: #444;
+}
+
+.app.dark-mode .node-content.selected .blank-line-separator {
+  background-color: #4a90e2;
+}
+
+.app.dark-mode .drop-indicator {
+  background-color: #4a90e2;
+  box-shadow: 0 0 4px rgba(74, 144, 226, 0.8);
+}
+
+.app.dark-mode .mode-indicator {
+  background-color: #2a2a2a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.app.dark-mode .mode-name {
+  color: inherit;
+}
+
+.app.dark-mode .shortcut {
+  color: #999;
+}
+
+.app.dark-mode .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.app.dark-mode .modal-content {
+  background-color: #2a2a2a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.app.dark-mode .modal-title {
+  color: #e0e0e0;
+}
+
+.app.dark-mode .modal-message {
+  color: #999;
+}
+
+.app.dark-mode .modal-button-cancel {
+  background-color: #3a3a3a;
+  color: #e0e0e0;
+}
+
+.app.dark-mode .modal-button-cancel:hover {
+  background-color: #444;
+}
+
+.app.dark-mode .modal-button-confirm {
+  background-color: #555;
+  color: #e0e0e0;
+}
+
+.app.dark-mode .modal-button-confirm:hover {
+  background-color: #666;
+}
+
+.app.dark-mode .modal-button-confirm:active {
+  background-color: #777;
+}
+
+.app.dark-mode .clear-button {
+  background-color: #555;
+  color: #e0e0e0;
+}
+
+.app.dark-mode .clear-button:hover {
+  background-color: #666;
+}
+
+.app.dark-mode .clear-button:active {
+  background-color: #777;
+}
+
+/* Print Styles */
+@media print {
+  .mode-indicator,
+  .export-button,
+  .dark-mode-toggle,
+  .modal-overlay {
+    display: none;
+  }
+
+  .outline-container {
+    box-shadow: none;
+  }
+}
